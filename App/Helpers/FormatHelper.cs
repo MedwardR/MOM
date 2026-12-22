@@ -5,7 +5,7 @@ namespace MOM.Helpers;
 
 internal static class FormatHelper
 {
-	public static PhoneComparer PhoneComparer => new();
+	public static readonly PhoneComparer PhoneComparer = new();
 
 	public static string FormatPhone(string? input, string mask)
 	{

@@ -305,10 +305,10 @@ public partial class frmReports : Form
 		public int Value { get; } = value;
 		public string Name { get; } = name;
 
-		public static DateSort DayAscending => new(0, "Day (ascending)");
-		public static DateSort DayDescending => new(1, "Day (descending)");
-		public static DateSort YearAscending => new(2, "Year (ascending)");
-		public static DateSort YearDescending => new(3, "Year (descending)");
+		public static readonly DateSort DayAscending = new(0, "Day (ascending)");
+		public static readonly DateSort DayDescending = new(1, "Day (descending)");
+		public static readonly DateSort YearAscending = new(2, "Year (ascending)");
+		public static readonly DateSort YearDescending = new(3, "Year (descending)");
 	}
 
 	private class MemberSort(int value, string name)
@@ -316,9 +316,9 @@ public partial class frmReports : Form
 		public int Value { get; } = value;
 		public string Name { get; } = name;
 
-		public static MemberSort NameAscending => new(0, "Name (ascending)");
-		public static MemberSort NameDescending => new(1, "Name (descending)");
-		public static MemberSort AgeAscending => new(2, "Age (ascending)");
-		public static MemberSort AgeDescending => new(3, "Age (descending)");
+		public static readonly MemberSort NameAscending = new(0, "Name (ascending)");
+		public static readonly MemberSort NameDescending = new(1, "Name (descending)");
+		public static readonly MemberSort AgeAscending = new(2, "Age (ascending)");
+		public static readonly MemberSort AgeDescending = new(3, "Age (descending)");
 	}
 }

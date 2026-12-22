@@ -65,10 +65,15 @@ internal class BackupHelper
 	public static async Task EncryptAsync(string inputPath, string outputPath, string password)
 	{
 		byte[] salt = RandomNumberGenerator.GetBytes(16);
+		byte[] key = Rfc2898DeriveBytes.Pbkdf2(
+			password,
+			salt,
+			100000,
+			HashAlgorithmName.SHA256,
+			32);
 
-		using var key = new Rfc2898DeriveBytes(password, salt, 100000, HashAlgorithmName.SHA256);
 		using var aes = Aes.Create();
-		aes.Key = key.GetBytes(32);
+		aes.Key = key;
 		aes.GenerateIV();
 
 		using var input = File.OpenRead(inputPath);
@@ -92,9 +97,15 @@ internal class BackupHelper
 		byte[] iv = new byte[16];
 		input.ReadExactly(iv);
 
-		using var key = new Rfc2898DeriveBytes(password, salt, 100000, HashAlgorithmName.SHA256);
+		byte[] key = Rfc2898DeriveBytes.Pbkdf2(
+			password,
+			salt,
+			100000,
+			HashAlgorithmName.SHA256,
+			32);
+
 		using var aes = Aes.Create();
-		aes.Key = key.GetBytes(32);
+		aes.Key = key;
 		aes.IV = iv;
 
 		using var crypto = new CryptoStream(input, aes.CreateDecryptor(), CryptoStreamMode.Read);
