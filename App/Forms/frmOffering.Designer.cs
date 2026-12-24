@@ -28,6 +28,9 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
+			components = new System.ComponentModel.Container();
+			DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+			DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmOffering));
 			tbEnvelopeNumber = new TextBox();
 			cmbHousehold = new ComboBox();
@@ -35,7 +38,7 @@
 			groupBox1 = new GroupBox();
 			groupBox2 = new GroupBox();
 			tableLayoutPanel1 = new TableLayoutPanel();
-			button1 = new Button();
+			btnSubmit = new Button();
 			label3 = new Label();
 			cmbAccount = new ComboBox();
 			label2 = new Label();
@@ -44,10 +47,23 @@
 			label4 = new Label();
 			tbCheck = new TextBox();
 			cmbType = new ComboBox();
+			dataGridView1 = new DataGridView();
+			colHousehold = new DataGridViewTextBoxColumn();
+			colAmount = new DataGridViewTextBoxColumn();
+			colCheckNumber = new DataGridViewTextBoxColumn();
+			colType = new DataGridViewTextBoxColumn();
+			colAccount = new DataGridViewTextBoxColumn();
+			colActive = new DataGridViewCheckBoxColumn();
+			contextMenuStrip1 = new ContextMenuStrip(components);
+			btnVoid = new ToolStripMenuItem();
+			bsHistory = new BindingSource(components);
 			tableLayoutPanel2.SuspendLayout();
 			groupBox1.SuspendLayout();
 			groupBox2.SuspendLayout();
 			tableLayoutPanel1.SuspendLayout();
+			((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+			contextMenuStrip1.SuspendLayout();
+			((System.ComponentModel.ISupportInitialize)bsHistory).BeginInit();
 			SuspendLayout();
 			// 
 			// tbEnvelopeNumber
@@ -56,7 +72,7 @@
 			tbEnvelopeNumber.Name = "tbEnvelopeNumber";
 			tbEnvelopeNumber.PlaceholderText = "Envelope #";
 			tbEnvelopeNumber.Size = new Size(156, 27);
-			tbEnvelopeNumber.TabIndex = 0;
+			tbEnvelopeNumber.TabIndex = 10;
 			tbEnvelopeNumber.KeyUp += tbEnvelopeNumber_KeyUp;
 			tbEnvelopeNumber.Leave += tbEnvelopeNumber_Leave;
 			// 
@@ -67,8 +83,8 @@
 			cmbHousehold.Location = new Point(168, 26);
 			cmbHousehold.Name = "cmbHousehold";
 			cmbHousehold.Size = new Size(456, 28);
-			cmbHousehold.TabIndex = 2;
-			cmbHousehold.SelectedIndexChanged += cmbHousehold_SelectedIndexChanged;
+			cmbHousehold.TabIndex = 20;
+			cmbHousehold.TextChanged += cmbHousehold_TextChanged;
 			// 
 			// tableLayoutPanel2
 			// 
@@ -76,13 +92,15 @@
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
 			tableLayoutPanel2.Controls.Add(groupBox1, 0, 0);
 			tableLayoutPanel2.Controls.Add(groupBox2, 0, 1);
+			tableLayoutPanel2.Controls.Add(dataGridView1, 0, 2);
 			tableLayoutPanel2.Dock = DockStyle.Fill;
 			tableLayoutPanel2.Location = new Point(6, 4);
 			tableLayoutPanel2.Name = "tableLayoutPanel2";
-			tableLayoutPanel2.RowCount = 2;
+			tableLayoutPanel2.RowCount = 3;
+			tableLayoutPanel2.RowStyles.Add(new RowStyle());
 			tableLayoutPanel2.RowStyles.Add(new RowStyle());
 			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-			tableLayoutPanel2.Size = new Size(636, 284);
+			tableLayoutPanel2.Size = new Size(636, 478);
 			tableLayoutPanel2.TabIndex = 5;
 			// 
 			// groupBox1
@@ -93,19 +111,19 @@
 			groupBox1.Location = new Point(3, 3);
 			groupBox1.Name = "groupBox1";
 			groupBox1.Size = new Size(630, 64);
-			groupBox1.TabIndex = 0;
+			groupBox1.TabIndex = 10;
 			groupBox1.TabStop = false;
 			groupBox1.Text = "Household";
 			// 
 			// groupBox2
 			// 
+			groupBox2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 			groupBox2.Controls.Add(tableLayoutPanel1);
-			groupBox2.Dock = DockStyle.Fill;
 			groupBox2.Enabled = false;
 			groupBox2.Location = new Point(3, 73);
 			groupBox2.Name = "groupBox2";
-			groupBox2.Size = new Size(630, 208);
-			groupBox2.TabIndex = 4;
+			groupBox2.Size = new Size(630, 170);
+			groupBox2.TabIndex = 20;
 			groupBox2.TabStop = false;
 			groupBox2.Text = "Contribution";
 			// 
@@ -114,49 +132,49 @@
 			tableLayoutPanel1.ColumnCount = 2;
 			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
 			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
-			tableLayoutPanel1.Controls.Add(button1, 0, 5);
-			tableLayoutPanel1.Controls.Add(label3, 1, 3);
-			tableLayoutPanel1.Controls.Add(cmbAccount, 1, 4);
-			tableLayoutPanel1.Controls.Add(label2, 0, 1);
-			tableLayoutPanel1.Controls.Add(tbAmount, 0, 2);
-			tableLayoutPanel1.Controls.Add(label1, 1, 1);
-			tableLayoutPanel1.Controls.Add(label4, 0, 3);
-			tableLayoutPanel1.Controls.Add(tbCheck, 1, 2);
-			tableLayoutPanel1.Controls.Add(cmbType, 0, 4);
+			tableLayoutPanel1.Controls.Add(btnSubmit, 0, 4);
+			tableLayoutPanel1.Controls.Add(label3, 1, 2);
+			tableLayoutPanel1.Controls.Add(cmbAccount, 1, 3);
+			tableLayoutPanel1.Controls.Add(label2, 0, 0);
+			tableLayoutPanel1.Controls.Add(tbAmount, 0, 1);
+			tableLayoutPanel1.Controls.Add(label1, 1, 0);
+			tableLayoutPanel1.Controls.Add(label4, 0, 2);
+			tableLayoutPanel1.Controls.Add(tbCheck, 1, 1);
+			tableLayoutPanel1.Controls.Add(cmbType, 0, 3);
 			tableLayoutPanel1.Dock = DockStyle.Fill;
 			tableLayoutPanel1.Location = new Point(3, 23);
 			tableLayoutPanel1.Name = "tableLayoutPanel1";
-			tableLayoutPanel1.RowCount = 7;
-			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+			tableLayoutPanel1.RowCount = 6;
 			tableLayoutPanel1.RowStyles.Add(new RowStyle());
 			tableLayoutPanel1.RowStyles.Add(new RowStyle());
 			tableLayoutPanel1.RowStyles.Add(new RowStyle());
 			tableLayoutPanel1.RowStyles.Add(new RowStyle());
 			tableLayoutPanel1.RowStyles.Add(new RowStyle());
-			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-			tableLayoutPanel1.Size = new Size(624, 182);
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+			tableLayoutPanel1.Size = new Size(624, 144);
 			tableLayoutPanel1.TabIndex = 8;
 			// 
-			// button1
+			// btnSubmit
 			// 
-			button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-			button1.AutoSize = true;
-			button1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-			tableLayoutPanel1.SetColumnSpan(button1, 2);
-			button1.Location = new Point(483, 127);
-			button1.Name = "button1";
-			button1.Padding = new Padding(36, 0, 36, 0);
-			button1.Size = new Size(138, 30);
-			button1.TabIndex = 12;
-			button1.Text = "Submit";
-			button1.UseVisualStyleBackColor = true;
+			btnSubmit.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			btnSubmit.AutoSize = true;
+			btnSubmit.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+			tableLayoutPanel1.SetColumnSpan(btnSubmit, 2);
+			btnSubmit.Location = new Point(483, 110);
+			btnSubmit.Name = "btnSubmit";
+			btnSubmit.Padding = new Padding(36, 0, 36, 0);
+			btnSubmit.Size = new Size(138, 30);
+			btnSubmit.TabIndex = 50;
+			btnSubmit.Text = "Submit";
+			btnSubmit.UseVisualStyleBackColor = true;
+			btnSubmit.Click += btnSubmit_Click;
 			// 
 			// label3
 			// 
 			label3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 			label3.AutoEllipsis = true;
-			label3.Location = new Point(315, 75);
+			label3.Location = new Point(315, 53);
 			label3.Name = "label3";
 			label3.Size = new Size(306, 20);
 			label3.TabIndex = 10;
@@ -166,16 +184,16 @@
 			// 
 			cmbAccount.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 			cmbAccount.FormattingEnabled = true;
-			cmbAccount.Location = new Point(315, 98);
+			cmbAccount.Location = new Point(315, 76);
 			cmbAccount.Name = "cmbAccount";
 			cmbAccount.Size = new Size(306, 28);
-			cmbAccount.TabIndex = 13;
+			cmbAccount.TabIndex = 40;
 			// 
 			// label2
 			// 
 			label2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 			label2.AutoEllipsis = true;
-			label2.Location = new Point(3, 22);
+			label2.Location = new Point(3, 0);
 			label2.Name = "label2";
 			label2.Size = new Size(306, 20);
 			label2.TabIndex = 8;
@@ -184,10 +202,10 @@
 			// tbAmount
 			// 
 			tbAmount.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-			tbAmount.Location = new Point(3, 45);
+			tbAmount.Location = new Point(3, 23);
 			tbAmount.Name = "tbAmount";
 			tbAmount.Size = new Size(306, 27);
-			tbAmount.TabIndex = 9;
+			tbAmount.TabIndex = 10;
 			tbAmount.KeyUp += tbAmount_KeyUp;
 			tbAmount.Leave += tbAmount_Leave;
 			// 
@@ -195,7 +213,7 @@
 			// 
 			label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 			label1.AutoEllipsis = true;
-			label1.Location = new Point(315, 22);
+			label1.Location = new Point(315, 0);
 			label1.Name = "label1";
 			label1.Size = new Size(306, 20);
 			label1.TabIndex = 7;
@@ -205,7 +223,7 @@
 			// 
 			label4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 			label4.AutoEllipsis = true;
-			label4.Location = new Point(3, 75);
+			label4.Location = new Point(3, 53);
 			label4.Name = "label4";
 			label4.Size = new Size(306, 20);
 			label4.TabIndex = 14;
@@ -214,32 +232,145 @@
 			// tbCheck
 			// 
 			tbCheck.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-			tbCheck.Location = new Point(315, 45);
+			tbCheck.Location = new Point(315, 23);
 			tbCheck.Name = "tbCheck";
+			tbCheck.PlaceholderText = "N/A";
 			tbCheck.Size = new Size(306, 27);
-			tbCheck.TabIndex = 6;
+			tbCheck.TabIndex = 20;
 			tbCheck.TextChanged += tbCheck_TextChanged;
+			tbCheck.KeyUp += tbCheck_KeyUp;
 			// 
 			// cmbType
 			// 
 			cmbType.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 			cmbType.FormattingEnabled = true;
-			cmbType.Location = new Point(3, 98);
+			cmbType.Location = new Point(3, 76);
 			cmbType.Name = "cmbType";
 			cmbType.Size = new Size(306, 28);
-			cmbType.TabIndex = 15;
+			cmbType.TabIndex = 30;
+			// 
+			// dataGridView1
+			// 
+			dataGridView1.AllowUserToAddRows = false;
+			dataGridView1.AllowUserToDeleteRows = false;
+			dataGridView1.AllowUserToResizeRows = false;
+			dataGridView1.AutoGenerateColumns = false;
+			dataGridView1.BackgroundColor = Color.FromArgb(243, 243, 243);
+			dataGridView1.BorderStyle = BorderStyle.None;
+			dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+			dataGridViewCellStyle1.BackColor = SystemColors.Control;
+			dataGridViewCellStyle1.Font = new Font("Segoe UI", 11F);
+			dataGridViewCellStyle1.ForeColor = SystemColors.ControlText;
+			dataGridViewCellStyle1.SelectionBackColor = SystemColors.Control;
+			dataGridViewCellStyle1.SelectionForeColor = SystemColors.ControlText;
+			dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+			dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+			dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+			dataGridView1.Columns.AddRange(new DataGridViewColumn[] { colHousehold, colAmount, colCheckNumber, colType, colAccount, colActive });
+			dataGridView1.ContextMenuStrip = contextMenuStrip1;
+			dataGridView1.DataSource = bsHistory;
+			dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+			dataGridViewCellStyle2.BackColor = SystemColors.Window;
+			dataGridViewCellStyle2.Font = new Font("Segoe UI", 11F);
+			dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
+			dataGridViewCellStyle2.SelectionBackColor = SystemColors.Window;
+			dataGridViewCellStyle2.SelectionForeColor = SystemColors.WindowText;
+			dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+			dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
+			dataGridView1.Dock = DockStyle.Fill;
+			dataGridView1.EnableHeadersVisualStyles = false;
+			dataGridView1.Location = new Point(3, 249);
+			dataGridView1.Name = "dataGridView1";
+			dataGridView1.ReadOnly = true;
+			dataGridView1.RowHeadersVisible = false;
+			dataGridView1.ScrollBars = ScrollBars.Vertical;
+			dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+			dataGridView1.Size = new Size(630, 226);
+			dataGridView1.TabIndex = 21;
+			// 
+			// colHousehold
+			// 
+			colHousehold.AutoSizeMode = DataGridViewAutoSizeColumnMode.DisplayedCells;
+			colHousehold.DataPropertyName = "Household";
+			colHousehold.HeaderText = "Household";
+			colHousehold.Name = "colHousehold";
+			colHousehold.ReadOnly = true;
+			colHousehold.Width = 106;
+			// 
+			// colAmount
+			// 
+			colAmount.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+			colAmount.DataPropertyName = "Amount";
+			colAmount.HeaderText = "$";
+			colAmount.Name = "colAmount";
+			colAmount.ReadOnly = true;
+			// 
+			// colCheckNumber
+			// 
+			colCheckNumber.AutoSizeMode = DataGridViewAutoSizeColumnMode.DisplayedCells;
+			colCheckNumber.DataPropertyName = "CheckNumber";
+			colCheckNumber.HeaderText = "Check #";
+			colCheckNumber.Name = "colCheckNumber";
+			colCheckNumber.ReadOnly = true;
+			colCheckNumber.Width = 86;
+			// 
+			// colType
+			// 
+			colType.AutoSizeMode = DataGridViewAutoSizeColumnMode.DisplayedCells;
+			colType.DataPropertyName = "Type";
+			colType.HeaderText = "Type";
+			colType.Name = "colType";
+			colType.ReadOnly = true;
+			colType.Width = 65;
+			// 
+			// colAccount
+			// 
+			colAccount.AutoSizeMode = DataGridViewAutoSizeColumnMode.DisplayedCells;
+			colAccount.DataPropertyName = "Account";
+			colAccount.HeaderText = "Account";
+			colAccount.Name = "colAccount";
+			colAccount.ReadOnly = true;
+			colAccount.Width = 88;
+			// 
+			// colActive
+			// 
+			colActive.AutoSizeMode = DataGridViewAutoSizeColumnMode.DisplayedCells;
+			colActive.DataPropertyName = "Active";
+			colActive.HeaderText = "Active";
+			colActive.Name = "colActive";
+			colActive.ReadOnly = true;
+			colActive.SortMode = DataGridViewColumnSortMode.Automatic;
+			colActive.Width = 75;
+			// 
+			// contextMenuStrip1
+			// 
+			contextMenuStrip1.Items.AddRange(new ToolStripItem[] { btnVoid });
+			contextMenuStrip1.Name = "contextMenuStrip1";
+			contextMenuStrip1.Size = new Size(98, 26);
+			contextMenuStrip1.Opening += contextMenuStrip1_Opening;
+			// 
+			// btnVoid
+			// 
+			btnVoid.Name = "btnVoid";
+			btnVoid.Size = new Size(97, 22);
+			btnVoid.Text = "Void";
+			btnVoid.Click += btnVoid_Click;
+			// 
+			// bsHistory
+			// 
+			bsHistory.DataSource = typeof(DataCommon.Models.Contribution);
 			// 
 			// frmOffering
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(648, 294);
+			BackColor = Color.FromArgb(243, 243, 243);
+			ClientSize = new Size(648, 488);
 			Controls.Add(tableLayoutPanel2);
 			DoubleBuffered = true;
 			Font = new Font("Segoe UI", 11F);
 			Icon = (Icon)resources.GetObject("$this.Icon");
 			Margin = new Padding(3, 4, 3, 4);
-			MinimumSize = new Size(400, 294);
 			Name = "frmOffering";
 			Padding = new Padding(6, 4, 6, 6);
 			Text = "Offering";
@@ -250,6 +381,9 @@
 			groupBox2.ResumeLayout(false);
 			tableLayoutPanel1.ResumeLayout(false);
 			tableLayoutPanel1.PerformLayout();
+			((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+			contextMenuStrip1.ResumeLayout(false);
+			((System.ComponentModel.ISupportInitialize)bsHistory).EndInit();
 			ResumeLayout(false);
 		}
 
@@ -265,10 +399,20 @@
 		private TableLayoutPanel tableLayoutPanel1;
 		private Label label2;
 		private TextBox tbAmount;
-		private Button button1;
+		private Button btnSubmit;
 		private Label label3;
 		private ComboBox cmbAccount;
 		private Label label4;
 		private ComboBox cmbType;
+		private DataGridView dataGridView1;
+		private BindingSource bsHistory;
+		private ContextMenuStrip contextMenuStrip1;
+		private ToolStripMenuItem btnVoid;
+		private DataGridViewTextBoxColumn colHousehold;
+		private DataGridViewTextBoxColumn colAmount;
+		private DataGridViewTextBoxColumn colCheckNumber;
+		private DataGridViewTextBoxColumn colType;
+		private DataGridViewTextBoxColumn colAccount;
+		private DataGridViewCheckBoxColumn colActive;
 	}
 }

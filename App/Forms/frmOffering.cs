@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.ComponentModel;
+using System.Globalization;
 using DataCommon.Enums;
 using DataCommon.Models;
 using Microsoft.EntityFrameworkCore;
@@ -10,12 +11,15 @@ public partial class frmOffering : Form
 	private readonly AppContext _context;
 	private List<Household> _households = [];
 	private Dictionary<string, Household> _map = [];
+	private readonly BindingList<Contribution> _contributions = [];
 
 	public frmOffering(AppContext context)
 	{
 		_context = context;
 
 		InitializeComponent();
+
+		bsHistory.DataSource = _contributions;
 	}
 
 	private async void frmOffering_Load(object sender, EventArgs e)
@@ -35,6 +39,7 @@ public partial class frmOffering : Form
 		cmbHousehold.SelectedItem = null;
 
 		cmbType.DataSource = Enum.GetValues<ContributionType>();
+		cmbType.SelectedIndex = 0;
 
 		var accounts = new KeyValuePair<int, string>[]
 		{
@@ -75,7 +80,7 @@ public partial class frmOffering : Form
 			if (_map.TryGetValue(key.Trim(), out var household))
 			{
 				cmbHousehold.SelectedItem = household;
-				tbCheck.Focus();
+				tbAmount.Focus();
 			}
 			else cmbHousehold.SelectedItem = null;
 		}
@@ -83,29 +88,44 @@ public partial class frmOffering : Form
 		tbEnvelopeNumber.Clear();
 	}
 
-	private void cmbHousehold_SelectedIndexChanged(object sender, EventArgs e)
+	private void cmbHousehold_TextChanged(object sender, EventArgs e)
 	{
-		groupBox2.Enabled = cmbHousehold.SelectedItem is not null;
+		groupBox2.Enabled = cmbHousehold.SelectedIndex >= 0;
 	}
 
-	private void tbAmount_Leave(object sender, EventArgs e) => ValidateAmount(sender as TextBox);
+	private void tbAmount_Leave(object sender, EventArgs e) => ValidateAmount(sender as TextBox, out _);
 
-	private void tbAmount_KeyUp(object sender, KeyEventArgs e)
+	private async void tbAmount_KeyUp(object sender, KeyEventArgs e)
 	{
 		if (e.KeyCode == Keys.Enter)
 		{
-			ValidateAmount(sender as TextBox);
+			bool submit;
+
+			if (cmbType.SelectedItem is ContributionType type)
+			{
+				if (type == ContributionType.Check && string.IsNullOrWhiteSpace(tbCheck.Text))
+				{
+					tbCheck.Clear();
+					tbCheck.Focus();
+
+					submit = false;
+				}
+				else submit = true;
+			}
+			else submit = true;
+
+			if (submit) await SubmitAsync();
 		}
 	}
 
-	private static void ValidateAmount(TextBox? tb)
+	private static void ValidateAmount(TextBox? tb, out decimal amount)
 	{
 		if (tb is not null)
 		{
 			var provider = CultureInfo.CurrentCulture;
 			const NumberStyles style = NumberStyles.Currency;
 
-			if (decimal.TryParse(tb.Text, provider, out decimal amount))
+			if (decimal.TryParse(tb.Text, provider, out amount))
 			{
 				tb.Text = amount.ToString("C", provider);
 			}
@@ -115,6 +135,7 @@ public partial class frmOffering : Form
 			}
 			else tb.Clear();
 		}
+		else amount = 0;
 	}
 
 	private void tbCheck_TextChanged(object sender, EventArgs e)
@@ -122,6 +143,114 @@ public partial class frmOffering : Form
 		if (!string.IsNullOrWhiteSpace(tbCheck.Text))
 		{
 			cmbType.SelectedItem = ContributionType.Check;
+		}
+	}
+
+	private async void tbCheck_KeyUp(object sender, KeyEventArgs e)
+	{
+		if (e.KeyCode == Keys.Enter) await SubmitAsync();
+	}
+
+	private async void btnSubmit_Click(object sender, EventArgs e) => await SubmitAsync();
+
+	private async Task SubmitAsync()
+	{
+		Contribution? entity = null;
+
+		if (cmbHousehold.SelectedItem is Household h)
+		{
+			ValidateAmount(tbAmount, out decimal amount);
+
+			if (amount > 0)
+			{
+				if (cmbType.SelectedItem is ContributionType type)
+				{
+					if (cmbAccount.SelectedValue is int account)
+					{
+						entity = new Contribution
+						{
+							Household = h,
+							Amount = amount,
+							CheckNumber = !string.IsNullOrWhiteSpace(tbCheck.Text) ? tbCheck.Text.Trim() : null,
+							Type = type,
+							Account = account,
+						};
+					}
+					else cmbAccount.Focus();
+				}
+				else cmbType.Focus();
+			}
+			else tbAmount.Focus();
+		}
+		else tbEnvelopeNumber.Focus();
+
+		if (entity is not null)
+		{
+			try
+			{
+				Enabled = false;
+
+				_context.Contributions.Add(entity);
+				_contributions.Add(entity);
+
+				await _context.SaveChangesAsync();
+
+				tbEnvelopeNumber.Clear();
+				cmbHousehold.SelectedItem = null;
+				tbAmount.Clear();
+				tbCheck.Clear();
+
+				tbEnvelopeNumber.Focus();
+			}
+			finally
+			{
+				Enabled = true;
+			}
+		}
+	}
+
+	private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+	{
+		var cursor = dataGridView1.PointToClient(Cursor.Position);
+		var hit = dataGridView1.HitTest(cursor.X, cursor.Y);
+
+		if (hit.RowIndex >= 0 && hit.RowIndex < dataGridView1.Rows.Count)
+		{
+			dataGridView1.ClearSelection();
+
+			var row = dataGridView1.Rows[hit.RowIndex];
+			row.Selected = true;
+
+			if (row.DataBoundItem is Contribution c)
+			{
+				btnVoid.Text = c.Active ? "Void" : "Re-enable";
+			}
+			else e.Cancel = true;
+		}
+		else e.Cancel = true;
+	}
+
+	private async void btnVoid_Click(object sender, EventArgs e)
+	{
+		if (dataGridView1.SelectedRows.Count == 1)
+		{
+			var row = dataGridView1.SelectedRows[0];
+
+			if (row.DataBoundItem is Contribution c)
+			{
+				try
+				{
+					Enabled = false;
+
+					c.Active = !c.Active;
+
+					await _context.SaveChangesAsync();
+				}
+				finally
+				{
+					Enabled = true;
+				}
+			}
 		}
 	}
 }

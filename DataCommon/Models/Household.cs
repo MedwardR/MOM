@@ -54,4 +54,6 @@ public class Household : AuditableEntity, ICloneable<Household>
 			.FirstOrDefault();
 		return mostCommon is not null ? mostCommon.Key : Name.Split(' ').LastOrDefault();
 	}
+
+	public override string ToString() => Name;
 }
