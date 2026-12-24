@@ -42,12 +42,15 @@ namespace MOM.Forms
 			tbSearch = new TextBox();
 			cbAll = new CheckBox();
 			tableLayoutPanel3 = new TableLayoutPanel();
+			llOffering = new LinkLabel();
 			gbHousehold = new GroupBox();
 			flowLayoutPanel2 = new FlowLayoutPanel();
 			btnNewHousehold = new Button();
 			btnSave = new Button();
 			btnRevert = new Button();
 			tableLayoutPanel2 = new TableLayoutPanel();
+			tbEnvelopeNumber = new TextBox();
+			label9 = new Label();
 			tbStreet = new TextBox();
 			label3 = new Label();
 			label2 = new Label();
@@ -199,16 +202,18 @@ namespace MOM.Forms
 			// 
 			// tableLayoutPanel3
 			// 
-			tableLayoutPanel3.ColumnCount = 4;
+			tableLayoutPanel3.ColumnCount = 5;
+			tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle());
 			tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle());
 			tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
 			tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle());
 			tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle());
+			tableLayoutPanel3.Controls.Add(llOffering, 1, 2);
 			tableLayoutPanel3.Controls.Add(gbHousehold, 0, 0);
 			tableLayoutPanel3.Controls.Add(gbMembers, 0, 1);
 			tableLayoutPanel3.Controls.Add(llReports, 0, 2);
-			tableLayoutPanel3.Controls.Add(cbActive, 3, 2);
-			tableLayoutPanel3.Controls.Add(cbIncludeInDirectory, 2, 2);
+			tableLayoutPanel3.Controls.Add(cbActive, 4, 2);
+			tableLayoutPanel3.Controls.Add(cbIncludeInDirectory, 3, 2);
 			tableLayoutPanel3.Dock = DockStyle.Fill;
 			tableLayoutPanel3.Location = new Point(0, 3);
 			tableLayoutPanel3.Name = "tableLayoutPanel3";
@@ -219,17 +224,31 @@ namespace MOM.Forms
 			tableLayoutPanel3.Size = new Size(487, 509);
 			tableLayoutPanel3.TabIndex = 1;
 			// 
+			// llOffering
+			// 
+			llOffering.Anchor = AnchorStyles.Left;
+			llOffering.AutoSize = true;
+			llOffering.Location = new Point(63, 483);
+			llOffering.Margin = new Padding(0, 0, 3, 0);
+			llOffering.Name = "llOffering";
+			llOffering.Padding = new Padding(0, 0, 0, 2);
+			llOffering.Size = new Size(64, 22);
+			llOffering.TabIndex = 32;
+			llOffering.TabStop = true;
+			llOffering.Text = "Offering";
+			llOffering.LinkClicked += llOffering_LinkClicked;
+			// 
 			// gbHousehold
 			// 
 			gbHousehold.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-			tableLayoutPanel3.SetColumnSpan(gbHousehold, 4);
+			tableLayoutPanel3.SetColumnSpan(gbHousehold, 5);
 			gbHousehold.Controls.Add(flowLayoutPanel2);
 			gbHousehold.Controls.Add(tableLayoutPanel2);
 			gbHousehold.Font = new Font("Segoe UI", 11F);
 			gbHousehold.Location = new Point(0, 3);
 			gbHousehold.Margin = new Padding(0, 3, 3, 3);
 			gbHousehold.Name = "gbHousehold";
-			gbHousehold.Size = new Size(484, 186);
+			gbHousehold.Size = new Size(484, 239);
 			gbHousehold.TabIndex = 10;
 			gbHousehold.TabStop = false;
 			gbHousehold.Text = "Household";
@@ -295,6 +314,8 @@ namespace MOM.Forms
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 12.5F));
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 12.5F));
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 12.5F));
+			tableLayoutPanel2.Controls.Add(tbEnvelopeNumber, 0, 7);
+			tableLayoutPanel2.Controls.Add(label9, 0, 6);
 			tableLayoutPanel2.Controls.Add(tbStreet, 0, 3);
 			tableLayoutPanel2.Controls.Add(label3, 0, 2);
 			tableLayoutPanel2.Controls.Add(label2, 0, 0);
@@ -312,7 +333,9 @@ namespace MOM.Forms
 			tableLayoutPanel2.Dock = DockStyle.Fill;
 			tableLayoutPanel2.Location = new Point(3, 23);
 			tableLayoutPanel2.Name = "tableLayoutPanel2";
-			tableLayoutPanel2.RowCount = 9;
+			tableLayoutPanel2.RowCount = 11;
+			tableLayoutPanel2.RowStyles.Add(new RowStyle());
+			tableLayoutPanel2.RowStyles.Add(new RowStyle());
 			tableLayoutPanel2.RowStyles.Add(new RowStyle());
 			tableLayoutPanel2.RowStyles.Add(new RowStyle());
 			tableLayoutPanel2.RowStyles.Add(new RowStyle());
@@ -322,8 +345,30 @@ namespace MOM.Forms
 			tableLayoutPanel2.RowStyles.Add(new RowStyle());
 			tableLayoutPanel2.RowStyles.Add(new RowStyle());
 			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-			tableLayoutPanel2.Size = new Size(478, 160);
+			tableLayoutPanel2.Size = new Size(478, 213);
 			tableLayoutPanel2.TabIndex = 4;
+			// 
+			// tbEnvelopeNumber
+			// 
+			tbEnvelopeNumber.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+			tableLayoutPanel2.SetColumnSpan(tbEnvelopeNumber, 8);
+			tbEnvelopeNumber.Font = new Font("Segoe UI", 11F);
+			tbEnvelopeNumber.Location = new Point(3, 182);
+			tbEnvelopeNumber.Name = "tbEnvelopeNumber";
+			tbEnvelopeNumber.Size = new Size(472, 27);
+			tbEnvelopeNumber.TabIndex = 63;
+			// 
+			// label9
+			// 
+			label9.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+			label9.AutoEllipsis = true;
+			tableLayoutPanel2.SetColumnSpan(label9, 8);
+			label9.Font = new Font("Segoe UI", 11F);
+			label9.Location = new Point(3, 159);
+			label9.Name = "label9";
+			label9.Size = new Size(472, 20);
+			label9.TabIndex = 62;
+			label9.Text = "Envelope #";
 			// 
 			// tbStreet
 			// 
@@ -401,6 +446,7 @@ namespace MOM.Forms
 			tbAdditionalInformation.Font = new Font("Segoe UI", 11F);
 			tbAdditionalInformation.Location = new Point(298, 76);
 			tbAdditionalInformation.Name = "tbAdditionalInformation";
+			tbAdditionalInformation.PlaceholderText = "Apartment, suite, etc.";
 			tbAdditionalInformation.Size = new Size(177, 27);
 			tbAdditionalInformation.TabIndex = 25;
 			// 
@@ -414,7 +460,7 @@ namespace MOM.Forms
 			label8.Name = "label8";
 			label8.Size = new Size(177, 20);
 			label8.TabIndex = 61;
-			label8.Text = "Additional Information";
+			label8.Text = "Detail";
 			// 
 			// label7
 			// 
@@ -492,14 +538,14 @@ namespace MOM.Forms
 			// 
 			// gbMembers
 			// 
-			tableLayoutPanel3.SetColumnSpan(gbMembers, 4);
+			tableLayoutPanel3.SetColumnSpan(gbMembers, 5);
 			gbMembers.Controls.Add(flowLayoutPanel1);
 			gbMembers.Controls.Add(flpMembers);
 			gbMembers.Dock = DockStyle.Fill;
-			gbMembers.Location = new Point(0, 195);
+			gbMembers.Location = new Point(0, 248);
 			gbMembers.Margin = new Padding(0, 3, 3, 3);
 			gbMembers.Name = "gbMembers";
-			gbMembers.Size = new Size(484, 281);
+			gbMembers.Size = new Size(484, 228);
 			gbMembers.TabIndex = 20;
 			gbMembers.TabStop = false;
 			gbMembers.Text = "Members";
@@ -535,7 +581,7 @@ namespace MOM.Forms
 			flpMembers.FlowDirection = FlowDirection.TopDown;
 			flpMembers.Location = new Point(3, 23);
 			flpMembers.Name = "flpMembers";
-			flpMembers.Size = new Size(478, 255);
+			flpMembers.Size = new Size(478, 202);
 			flpMembers.TabIndex = 20;
 			// 
 			// btnMemberTemplate
@@ -592,6 +638,7 @@ namespace MOM.Forms
 			BackColor = Color.FromArgb(243, 243, 243);
 			ClientSize = new Size(832, 515);
 			Controls.Add(splitContainer1);
+			DoubleBuffered = true;
 			Font = new Font("Segoe UI", 11F);
 			Icon = (Icon)resources.GetObject("$this.Icon");
 			Margin = new Padding(4);
@@ -664,5 +711,8 @@ namespace MOM.Forms
 		private LinkLabel llReports;
 		private CheckBox cbIncludeInDirectory;
 		private CheckBox cbAll;
+		private LinkLabel llOffering;
+		private Label label9;
+		private TextBox tbEnvelopeNumber;
 	}
 }

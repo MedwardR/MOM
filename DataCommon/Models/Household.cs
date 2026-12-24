@@ -8,10 +8,9 @@ public class Household : AuditableEntity, ICloneable<Household>
 	public long Id { get; init; }
 
 	[Required] public required string Name { get; set; }
-
 	public bool IncludeInDirectory { get; set; }
-
 	public Address Address { get; init; } = new();
+	public string? EnvelopeNumber { get; set; } = null;
 	public virtual List<Individual> Individuals { get; init; } = [];
 
 	public Household Clone()

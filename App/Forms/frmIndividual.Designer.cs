@@ -782,6 +782,7 @@ namespace MOM.Forms
 			ClientSize = new Size(914, 471);
 			Controls.Add(flowLayoutPanel2);
 			Controls.Add(tableLayoutPanel3);
+			DoubleBuffered = true;
 			Font = new Font("Segoe UI", 11F);
 			Icon = (Icon)resources.GetObject("$this.Icon");
 			Margin = new Padding(3, 4, 3, 4);

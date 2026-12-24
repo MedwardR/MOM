@@ -15,6 +15,7 @@ public class AppContext(UserSettings settings) : DbContext
 
 	public DbSet<Household> Households { get; set; }
 	public DbSet<Individual> Individuals { get; set; }
+	public DbSet<Contribution> Contributions { get; set; }
 	public DbSet<User> Users { get; set; }
 
 	public void AssignAuthenticatedUser(User user)

@@ -26,8 +26,24 @@ public partial class frmHouseholds : Form
 		if (frm.ContextFactory is not null)
 		{
 			_factory = frm.ContextFactory;
-			InitializeComponent();
-			bsHouseholds.DataSource = _collection;
+
+			if (_factory.AuthenticatedUser is not null)
+			{
+				Log.Information($"Authenticated user: '{_factory.AuthenticatedUser.Username}'");
+
+				InitializeComponent();
+
+				bsHouseholds.DataSource = _collection;
+				llOffering.Enabled =
+					_factory.AuthenticatedUser.Role == UserRole.Administrator ||
+					_factory.AuthenticatedUser.Role == UserRole.Treasurer;
+			}
+			else
+			{
+				Log.Information("No authenticated user" + Environment.NewLine);
+				Program.CloseLogger();
+				Environment.Exit(0);
+			}
 		}
 		else
 		{
@@ -132,13 +148,14 @@ public partial class frmHouseholds : Form
 	{
 		if (_current is not null)
 		{
-			_current.Name = tbName.Text;
-			_current.Address.Street = tbStreet.Text;
-			_current.Address.Apartment = tbAdditionalInformation.Text;
-			_current.Address.City = tbCity.Text;
-			_current.Address.State = tbState.Text;
-			_current.Address.Zip = tbZIP.Text;
-			_current.Address.Country = tbCountry.Text;
+			_current.Name = tbName.Text.Trim();
+			_current.Address.Street = tbStreet.Text.Trim();
+			_current.Address.Apartment = tbAdditionalInformation.Text.Trim();
+			_current.Address.City = tbCity.Text.Trim();
+			_current.Address.State = tbState.Text.Trim();
+			_current.Address.Zip = tbZIP.Text.Trim();
+			_current.Address.Country = tbCountry.Text.Trim();
+			_current.EnvelopeNumber = tbEnvelopeNumber.Text.Trim();
 			_current.IncludeInDirectory = cbIncludeInDirectory.Checked;
 			_current.Active = cbActive.Checked;
 
@@ -180,6 +197,7 @@ public partial class frmHouseholds : Form
 		tbState.Text = household.Address.State;
 		tbZIP.Text = household.Address.Zip;
 		tbCountry.Text = household.Address.Country;
+		tbEnvelopeNumber.Text = household.EnvelopeNumber;
 		cbIncludeInDirectory.Checked = household.IncludeInDirectory;
 		cbActive.Checked = household.Active;
 
@@ -275,6 +293,7 @@ public partial class frmHouseholds : Form
 					(_current.Address.State,     tbState.Text),
 					(_current.Address.Zip,       tbZIP.Text),
 					(_current.Address.Country,   tbCountry.Text),
+					(_current.EnvelopeNumber,    tbEnvelopeNumber.Text),
 				};
 				bool fieldsChanged = fields.Any(f =>
 				{
@@ -531,6 +550,13 @@ public partial class frmHouseholds : Form
 	{
 		var context = _factory.CreateDbContext();
 		var frm = new frmReports(context);
+		frm.Show();
+	}
+
+	private void llOffering_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+	{
+		var context = _factory.CreateDbContext();
+		var frm = new frmOffering(context);
 		frm.Show();
 	}
 
