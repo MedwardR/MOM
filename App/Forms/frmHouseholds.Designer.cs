@@ -644,7 +644,7 @@ namespace MOM.Forms
 			Margin = new Padding(4);
 			Name = "frmHouseholds";
 			StartPosition = FormStartPosition.CenterScreen;
-			Text = "Membership Office Manager (MOM)";
+			Text = "Membership & Offering Manager (MOM)";
 			FormClosing += frmHouseholds_FormClosing;
 			FormClosed += frmHouseholds_FormClosed;
 			Shown += frmHouseholds_Shown;

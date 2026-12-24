@@ -1,8 +1,8 @@
 [Setup]
 ; General information about the installation.
-AppName=MOM Application
-AppVersion=1.3.2
-ArchitecturesInstallIn64BitMode=x64
+AppName=Membership & Offering Manager (MOM)
+AppVersion=2.0.0
+ArchitecturesInstallIn64BitMode=x64compatible
 DefaultDirName={autopf}\MOM
 DefaultGroupName=MOM
 DisableProgramGroupPage=yes

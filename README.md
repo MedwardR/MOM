@@ -3,7 +3,7 @@
 
 <h1>MOM</h1>
 
-Membership Office Manager
+Membership & Offering Manager (MOM)
 
 <a href="https://github.com/MedwardR/MOM/releases/latest">Latest Release</a>
 </div>
