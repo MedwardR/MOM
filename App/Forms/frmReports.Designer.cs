@@ -329,10 +329,10 @@ partial class frmReports
 		// tabPage3
 		// 
 		tabPage3.Controls.Add(tableLayoutPanel4);
-		tabPage3.Location = new Point(4, 29);
+		tabPage3.Location = new Point(4, 24);
 		tabPage3.Name = "tabPage3";
 		tabPage3.Padding = new Padding(3);
-		tabPage3.Size = new Size(630, 251);
+		tabPage3.Size = new Size(630, 256);
 		tabPage3.TabIndex = 3;
 		tabPage3.Text = "All Members";
 		tabPage3.UseVisualStyleBackColor = true;
@@ -353,13 +353,13 @@ partial class frmReports
 		tableLayoutPanel4.RowStyles.Add(new RowStyle());
 		tableLayoutPanel4.RowStyles.Add(new RowStyle());
 		tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-		tableLayoutPanel4.Size = new Size(624, 245);
+		tableLayoutPanel4.Size = new Size(624, 250);
 		tableLayoutPanel4.TabIndex = 7;
 		// 
 		// btnMemberGenerate
 		// 
 		btnMemberGenerate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-		btnMemberGenerate.Location = new Point(222, 94);
+		btnMemberGenerate.Location = new Point(222, 97);
 		btnMemberGenerate.Name = "btnMemberGenerate";
 		btnMemberGenerate.Size = new Size(180, 30);
 		btnMemberGenerate.TabIndex = 2;
@@ -370,7 +370,7 @@ partial class frmReports
 		// llMemberExport
 		// 
 		llMemberExport.AutoSize = true;
-		llMemberExport.Location = new Point(219, 130);
+		llMemberExport.Location = new Point(219, 133);
 		llMemberExport.Margin = new Padding(0, 3, 0, 3);
 		llMemberExport.Name = "llMemberExport";
 		llMemberExport.Size = new Size(82, 20);
@@ -562,7 +562,7 @@ partial class frmReports
 		Margin = new Padding(3, 4, 3, 4);
 		Name = "frmReports";
 		Padding = new Padding(6, 4, 4, 6);
-		Text = "Reports";
+		Text = "MOM ~ Reports";
 		tabControl1.ResumeLayout(false);
 		tabPage1.ResumeLayout(false);
 		tableLayoutPanel1.ResumeLayout(false);

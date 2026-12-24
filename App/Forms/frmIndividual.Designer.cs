@@ -788,7 +788,7 @@ namespace MOM.Forms
 			Margin = new Padding(3, 4, 3, 4);
 			Name = "frmIndividual";
 			StartPosition = FormStartPosition.CenterScreen;
-			Text = "MOM - Individual";
+			Text = "MOM ~ Individual";
 			Shown += frmIndividual_Shown;
 			gbName.ResumeLayout(false);
 			tableLayoutPanel1.ResumeLayout(false);

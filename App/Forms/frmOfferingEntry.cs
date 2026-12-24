@@ -6,14 +6,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MOM.Forms;
 
-public partial class frmOffering : Form
+public partial class frmOfferingEntry : Form
 {
 	private readonly AppContext _context;
 	private List<Household> _households = [];
 	private Dictionary<string, Household> _map = [];
 	private readonly BindingList<Contribution> _contributions = [];
 
-	public frmOffering(AppContext context)
+	public frmOfferingEntry(AppContext context)
 	{
 		_context = context;
 

@@ -556,7 +556,7 @@ public partial class frmHouseholds : Form
 	private void llOffering_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
 		var context = _factory.CreateDbContext();
-		var frm = new frmOffering(context);
+		var frm = new frmOfferingEntry(context);
 		frm.Show();
 	}
 

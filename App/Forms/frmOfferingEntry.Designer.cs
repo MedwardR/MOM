@@ -1,6 +1,6 @@
 ﻿namespace MOM.Forms
 {
-	partial class frmOffering
+	partial class frmOfferingEntry
 	{
 		/// <summary>
 		/// Required designer variable.
@@ -31,7 +31,7 @@
 			components = new System.ComponentModel.Container();
 			DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
 			DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmOffering));
+			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmOfferingEntry));
 			tbEnvelopeNumber = new TextBox();
 			cmbHousehold = new ComboBox();
 			tableLayoutPanel2 = new TableLayoutPanel();
@@ -360,7 +360,7 @@
 			// 
 			bsHistory.DataSource = typeof(DataCommon.Models.Contribution);
 			// 
-			// frmOffering
+			// frmOfferingEntry
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
@@ -371,9 +371,9 @@
 			Font = new Font("Segoe UI", 11F);
 			Icon = (Icon)resources.GetObject("$this.Icon");
 			Margin = new Padding(3, 4, 3, 4);
-			Name = "frmOffering";
+			Name = "frmOfferingEntry";
 			Padding = new Padding(6, 4, 6, 6);
-			Text = "Offering";
+			Text = "MOM ~ Offering";
 			Load += frmOffering_Load;
 			tableLayoutPanel2.ResumeLayout(false);
 			groupBox1.ResumeLayout(false);

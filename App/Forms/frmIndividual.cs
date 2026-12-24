@@ -1,4 +1,5 @@
-﻿using DataCommon.Models;
+﻿using DataCommon.Enums;
+using DataCommon.Models;
 using Serilog;
 
 namespace MOM.Forms;
@@ -10,7 +11,10 @@ public partial class frmIndividual : Form
 	public frmIndividual(Individual individual)
 	{
 		_individual = individual;
+
 		InitializeComponent();
+
+		Text += " ~ " + individual.GetDisplayName(NameOptions.IncludeLastName);
 	}
 
 	public async Task LoadAutoCompleteAsync(IQueryable<Individual> source)
