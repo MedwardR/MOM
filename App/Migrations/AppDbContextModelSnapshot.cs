@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261224171009_Add_Contributions";
+    public override string LastMigrationId => "20261230180343_Link_Contribution_Account_Id";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -35,7 +35,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
-                b.Property<int>("Account")
+                b.Property<int>("AccountId")
                     .HasColumnType("integer");
 
                 b.Property<bool>("Active")
@@ -60,10 +60,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<long>("HouseholdId")
                     .HasColumnType("bigint");
 
-                b.Property<DateTime>("ModifiedAt")
+                b.Property<DateTime?>("ModifiedAt")
                     .HasColumnType("timestamp with time zone");
 
-                b.Property<int>("ModifiedBy")
+                b.Property<int?>("ModifiedBy")
                     .HasColumnType("integer");
 
                 b.Property<int>("Type")
@@ -71,9 +71,47 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("AccountId");
+
                 b.HasIndex("HouseholdId");
 
                 b.ToTable("Contributions");
+            });
+
+        modelBuilder.Entity("DataCommon.Models.ContributionAccount", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<bool>("Active")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(true);
+
+                b.Property<DateTime>("CreatedAt")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("timestamp with time zone")
+                    .HasDefaultValueSql("CURRENT_TIMESTAMP AT TIME ZONE 'UTC'");
+
+                b.Property<int>("CreatedBy")
+                    .HasColumnType("integer");
+
+                b.Property<DateTime?>("ModifiedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<int?>("ModifiedBy")
+                    .HasColumnType("integer");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.ToTable("ContributionAccounts");
             });
 
         modelBuilder.Entity("DataCommon.Models.Household", b =>
@@ -103,10 +141,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<bool>("IncludeInDirectory")
                     .HasColumnType("boolean");
 
-                b.Property<DateTime>("ModifiedAt")
+                b.Property<DateTime?>("ModifiedAt")
                     .HasColumnType("timestamp with time zone");
 
-                b.Property<int>("ModifiedBy")
+                b.Property<int?>("ModifiedBy")
                     .HasColumnType("integer");
 
                 b.Property<string>("Name")
@@ -203,10 +241,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("MobilePhone")
                     .HasColumnType("text");
 
-                b.Property<DateTime>("ModifiedAt")
+                b.Property<DateTime?>("ModifiedAt")
                     .HasColumnType("timestamp with time zone");
 
-                b.Property<int>("ModifiedBy")
+                b.Property<int?>("ModifiedBy")
                     .HasColumnType("integer");
 
                 b.Property<string>("Occupation")
@@ -248,10 +286,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("boolean")
                     .HasDefaultValue(false);
 
-                b.Property<DateTime>("ModifiedAt")
+                b.Property<DateTime?>("ModifiedAt")
                     .HasColumnType("timestamp with time zone");
 
-                b.Property<int>("ModifiedBy")
+                b.Property<int?>("ModifiedBy")
                     .HasColumnType("integer");
 
                 b.Property<string>("PasswordHash")
@@ -275,11 +313,19 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("DataCommon.Models.Contribution", b =>
             {
+                b.HasOne("DataCommon.Models.ContributionAccount", "Account")
+                    .WithMany()
+                    .HasForeignKey("AccountId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
                 b.HasOne("DataCommon.Models.Household", "Household")
                     .WithMany()
                     .HasForeignKey("HouseholdId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+
+                b.Navigation("Account");
 
                 b.Navigation("Household");
             });

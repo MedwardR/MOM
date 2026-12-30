@@ -19,7 +19,7 @@ public partial class frmOfferingEntry : Form
 
 		InitializeComponent();
 
-		bsHistory.DataSource = _contributions;
+		bsContributions.DataSource = _contributions;
 	}
 
 	private async void frmOffering_Load(object sender, EventArgs e)
@@ -41,25 +41,13 @@ public partial class frmOfferingEntry : Form
 		cmbType.DataSource = Enum.GetValues<ContributionType>();
 		cmbType.SelectedIndex = 0;
 
-		var accounts = new KeyValuePair<int, string>[]
-		{
-			new(1, "January"),
-			new(2, "February"),
-			new(3, "March"),
-			new(4, "April"),
-			new(5, "May"),
-			new(6, "June"),
-			new(7, "July"),
-			new(8, "August"),
-			new(9, "September"),
-			new(10, "October"),
-			new(11, "November"),
-			new(12, "December"),
-		};
+		var accounts = await _context.ContributionAccounts
+			.Where(a => a.Active)
+			.ToListAsync();
 
 		cmbAccount.DataSource = accounts;
-		cmbAccount.ValueMember = nameof(KeyValuePair<,>.Key);
-		cmbAccount.DisplayMember = nameof(KeyValuePair<,>.Value);
+		cmbAccount.ValueMember = nameof(ContributionAccount.Id);
+		cmbAccount.DisplayMember = nameof(ContributionAccount.Name);
 		cmbAccount.SelectedValue = DateTime.Now.Month;
 
 		cmbHousehold.Focus();
@@ -167,7 +155,7 @@ public partial class frmOfferingEntry : Form
 			{
 				if (cmbType.SelectedItem is ContributionType type)
 				{
-					if (cmbAccount.SelectedValue is int account)
+					if (cmbAccount.SelectedItem is ContributionAccount account)
 					{
 						entity = new Contribution
 						{

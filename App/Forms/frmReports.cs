@@ -267,7 +267,7 @@ public partial class frmReports : Form
 		}
 	}
 
-	private async Task RunExportAsync(IExport export)
+	private async Task RunExportAsync(HouseholdsExport export)
 	{
 		try
 		{

@@ -575,13 +575,13 @@ public partial class frmHouseholds : Form
 	{
 		var context = _factory.CreateDbContext();
 		var frm = new frmReports(context);
+		frm.Disposed += (_, _) => context.Dispose();
 		frm.Show();
 	}
 
 	private void llOffering_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		var context = _factory.CreateDbContext();
-		var frm = new frmOfferingEntry(context);
+		var frm = new frmContributions(_factory);
 		frm.Show();
 	}
 
