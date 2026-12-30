@@ -670,7 +670,7 @@ namespace MOM.Forms
 			// tbOccupation
 			// 
 			tbOccupation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-			tbOccupation.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+			tbOccupation.AutoCompleteMode = AutoCompleteMode.Suggest;
 			tbOccupation.Location = new Point(3, 23);
 			tbOccupation.Name = "tbOccupation";
 			tbOccupation.Size = new Size(216, 27);
@@ -697,7 +697,7 @@ namespace MOM.Forms
 			// tbEmployer
 			// 
 			tbEmployer.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-			tbEmployer.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+			tbEmployer.AutoCompleteMode = AutoCompleteMode.Suggest;
 			tbEmployer.Location = new Point(225, 23);
 			tbEmployer.Name = "tbEmployer";
 			tbEmployer.Size = new Size(217, 27);
