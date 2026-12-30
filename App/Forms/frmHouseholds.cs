@@ -357,21 +357,43 @@ public partial class frmHouseholds : Form
 
 	private async Task SearchAsync()
 	{
-		_cts?.Cancel();
-		_cts?.Dispose();
-		_cts = new();
-		try
+		bool cancel;
+
+		if (HasChanges())
 		{
-			var cancellationToken = _cts.Token;
-			await LoadHouseholdsAsync(tbSearch.Text, cancellationToken);
+			var choice = ConfirmBeforeDiscardingChanges();
+
+			if (choice == UnsavedChangesDialogResult.SaveAndContinue)
+			{
+				await SaveHouseholdsAsync();
+				cancel = false;
+			}
+			else if (choice == UnsavedChangesDialogResult.DiscardAndContinue)
+			{
+				cancel = false;
+			}
+			else cancel = true;
 		}
-		catch (OperationCanceledException)
+		else cancel = false;
+
+		if (!cancel)
 		{
-			// Ignore
-		}
-		finally
-		{
-			_cts = null;
+			_cts?.Cancel();
+			_cts?.Dispose();
+			_cts = new();
+			try
+			{
+				var cancellationToken = _cts.Token;
+				await LoadHouseholdsAsync(tbSearch.Text, cancellationToken);
+			}
+			catch (OperationCanceledException)
+			{
+				// Ignore
+			}
+			finally
+			{
+				_cts = null;
+			}
 		}
 	}
 
@@ -379,6 +401,7 @@ public partial class frmHouseholds : Form
 	{
 		const string text = "The current household has unsaved changes. Save?";
 		var choice = MessageBox.Show(text, "Unsaved Changes", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+
 		if (choice == DialogResult.Yes)
 		{
 			return UnsavedChangesDialogResult.SaveAndContinue;
@@ -463,6 +486,7 @@ public partial class frmHouseholds : Form
 			if (HasChanges())
 			{
 				var choice = ConfirmBeforeDiscardingChanges();
+
 				if (choice == UnsavedChangesDialogResult.SaveAndContinue)
 				{
 					await SaveHouseholdsAsync();
@@ -519,6 +543,7 @@ public partial class frmHouseholds : Form
 					if (HasChanges())
 					{
 						var choice = ConfirmBeforeDiscardingChanges();
+
 						if (choice == UnsavedChangesDialogResult.SaveAndContinue)
 						{
 							await SaveHouseholdsAsync();
@@ -580,6 +605,7 @@ public partial class frmHouseholds : Form
 			if (!e.Cancel && HasChanges())
 			{
 				var choice = ConfirmBeforeDiscardingChanges();
+
 				if (choice == UnsavedChangesDialogResult.SaveAndContinue)
 				{
 					await SaveHouseholdsAsync();

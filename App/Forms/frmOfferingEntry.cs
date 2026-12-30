@@ -61,6 +61,8 @@ public partial class frmOfferingEntry : Form
 		cmbAccount.ValueMember = nameof(KeyValuePair<,>.Key);
 		cmbAccount.DisplayMember = nameof(KeyValuePair<,>.Value);
 		cmbAccount.SelectedValue = DateTime.Now.Month;
+
+		cmbHousehold.Focus();
 	}
 
 	private void tbEnvelopeNumber_Leave(object sender, EventArgs e) => LookupHousehold(tbEnvelopeNumber.Text);
