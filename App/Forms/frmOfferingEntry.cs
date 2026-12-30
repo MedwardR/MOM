@@ -3,6 +3,7 @@ using System.Globalization;
 using DataCommon.Enums;
 using DataCommon.Models;
 using Microsoft.EntityFrameworkCore;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 namespace MOM.Forms;
 
@@ -50,6 +51,7 @@ public partial class frmOfferingEntry : Form
 		cmbAccount.DisplayMember = nameof(ContributionAccount.Name);
 		cmbAccount.SelectedValue = DateTime.Now.Month;
 
+		groupBox3.Enabled = false;
 		cmbHousehold.Focus();
 	}
 
@@ -190,6 +192,7 @@ public partial class frmOfferingEntry : Form
 				tbAmount.Clear();
 				tbCheck.Clear();
 
+				groupBox3.Enabled = true;
 				tbEnvelopeNumber.Focus();
 			}
 			finally

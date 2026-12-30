@@ -29,6 +29,9 @@
 		private void InitializeComponent()
 		{
 			components = new System.ComponentModel.Container();
+			DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+			DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+			DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmContributions));
 			tableLayoutPanel1 = new TableLayoutPanel();
 			dataGridView1 = new DataGridView();
@@ -81,12 +84,33 @@
 			dataGridView1.AllowUserToAddRows = false;
 			dataGridView1.AllowUserToDeleteRows = false;
 			dataGridView1.AllowUserToResizeRows = false;
+			dataGridViewCellStyle1.BackColor = SystemColors.Menu;
+			dataGridViewCellStyle1.ForeColor = SystemColors.MenuText;
+			dataGridViewCellStyle1.SelectionBackColor = SystemColors.Menu;
+			dataGridViewCellStyle1.SelectionForeColor = SystemColors.MenuText;
+			dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
 			dataGridView1.AutoGenerateColumns = false;
+			dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+			dataGridViewCellStyle2.BackColor = SystemColors.Control;
+			dataGridViewCellStyle2.Font = new Font("Segoe UI", 11F);
+			dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+			dataGridViewCellStyle2.SelectionBackColor = SystemColors.Control;
+			dataGridViewCellStyle2.SelectionForeColor = SystemColors.ControlText;
+			dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+			dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
 			dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
 			dataGridView1.Columns.AddRange(new DataGridViewColumn[] { colId, colHousehold, amountDataGridViewTextBoxColumn, colCheckNumber, colType, colAccount, colTimestamp, colActive });
 			tableLayoutPanel1.SetColumnSpan(dataGridView1, 2);
 			dataGridView1.ContextMenuStrip = contextMenuStrip1;
 			dataGridView1.DataSource = bsContributions;
+			dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+			dataGridViewCellStyle3.BackColor = SystemColors.Window;
+			dataGridViewCellStyle3.Font = new Font("Segoe UI", 11F);
+			dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
+			dataGridViewCellStyle3.SelectionBackColor = SystemColors.Window;
+			dataGridViewCellStyle3.SelectionForeColor = SystemColors.WindowText;
+			dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+			dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
 			dataGridView1.Dock = DockStyle.Fill;
 			dataGridView1.EnableHeadersVisualStyles = false;
 			dataGridView1.Location = new Point(3, 57);
@@ -168,7 +192,8 @@
 			colActive.HeaderText = "Active";
 			colActive.Name = "colActive";
 			colActive.ReadOnly = true;
-			colActive.Width = 56;
+			colActive.SortMode = DataGridViewColumnSortMode.Automatic;
+			colActive.Width = 75;
 			// 
 			// contextMenuStrip1
 			// 
@@ -196,6 +221,7 @@
 			cmbYear.Name = "cmbYear";
 			cmbYear.Size = new Size(404, 28);
 			cmbYear.TabIndex = 10;
+			cmbYear.SelectedIndexChanged += cmbYear_SelectedIndexChanged;
 			// 
 			// cmbAccount
 			// 
@@ -205,6 +231,7 @@
 			cmbAccount.Name = "cmbAccount";
 			cmbAccount.Size = new Size(404, 28);
 			cmbAccount.TabIndex = 20;
+			cmbAccount.SelectedIndexChanged += cmbAccount_SelectedIndexChanged;
 			// 
 			// label1
 			// 
@@ -270,6 +297,8 @@
 		private BindingSource bsContributions;
 		private DataGridView dataGridView1;
 		private LinkLabel llOfferingEntry;
+		private ContextMenuStrip contextMenuStrip1;
+		private ToolStripMenuItem btnVoid;
 		private DataGridViewTextBoxColumn colId;
 		private DataGridViewTextBoxColumn colHousehold;
 		private DataGridViewTextBoxColumn amountDataGridViewTextBoxColumn;
@@ -278,7 +307,5 @@
 		private DataGridViewTextBoxColumn colAccount;
 		private DataGridViewTextBoxColumn colTimestamp;
 		private DataGridViewCheckBoxColumn colActive;
-		private ContextMenuStrip contextMenuStrip1;
-		private ToolStripMenuItem btnVoid;
 	}
 }

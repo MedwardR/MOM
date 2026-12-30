@@ -31,6 +31,7 @@
 			components = new System.ComponentModel.Container();
 			DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
 			DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+			DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmOfferingEntry));
 			tbEnvelopeNumber = new TextBox();
 			cmbHousehold = new ComboBox();
@@ -267,29 +268,34 @@
 			dataGridView1.AllowUserToAddRows = false;
 			dataGridView1.AllowUserToDeleteRows = false;
 			dataGridView1.AllowUserToResizeRows = false;
-			dataGridView1.AutoGenerateColumns = false;
-			dataGridView1.BackgroundColor = Color.FromArgb(243, 243, 243);
-			dataGridView1.BorderStyle = BorderStyle.None;
-			dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
 			dataGridViewCellStyle1.BackColor = SystemColors.Control;
-			dataGridViewCellStyle1.Font = new Font("Segoe UI", 11F);
 			dataGridViewCellStyle1.ForeColor = SystemColors.ControlText;
 			dataGridViewCellStyle1.SelectionBackColor = SystemColors.Control;
 			dataGridViewCellStyle1.SelectionForeColor = SystemColors.ControlText;
-			dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-			dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+			dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+			dataGridView1.AutoGenerateColumns = false;
+			dataGridView1.BackgroundColor = Color.FromArgb(243, 243, 243);
+			dataGridView1.BorderStyle = BorderStyle.None;
+			dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+			dataGridViewCellStyle2.BackColor = SystemColors.Control;
+			dataGridViewCellStyle2.Font = new Font("Segoe UI", 11F);
+			dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+			dataGridViewCellStyle2.SelectionBackColor = SystemColors.Control;
+			dataGridViewCellStyle2.SelectionForeColor = SystemColors.ControlText;
+			dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+			dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
 			dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
 			dataGridView1.Columns.AddRange(new DataGridViewColumn[] { colHousehold, colAmount, colCheckNumber, colType, colAccount, colActive });
 			dataGridView1.ContextMenuStrip = contextMenuStrip1;
 			dataGridView1.DataSource = bsContributions;
-			dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-			dataGridViewCellStyle2.BackColor = SystemColors.Window;
-			dataGridViewCellStyle2.Font = new Font("Segoe UI", 11F);
-			dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
-			dataGridViewCellStyle2.SelectionBackColor = SystemColors.Window;
-			dataGridViewCellStyle2.SelectionForeColor = SystemColors.WindowText;
-			dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-			dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
+			dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+			dataGridViewCellStyle3.BackColor = SystemColors.Window;
+			dataGridViewCellStyle3.Font = new Font("Segoe UI", 11F);
+			dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
+			dataGridViewCellStyle3.SelectionBackColor = SystemColors.Window;
+			dataGridViewCellStyle3.SelectionForeColor = SystemColors.WindowText;
+			dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+			dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
 			dataGridView1.Dock = DockStyle.Fill;
 			dataGridView1.EnableHeadersVisualStyles = false;
 			dataGridView1.Location = new Point(3, 23);
@@ -360,13 +366,13 @@
 			// 
 			contextMenuStrip1.Items.AddRange(new ToolStripItem[] { btnVoid });
 			contextMenuStrip1.Name = "contextMenuStrip1";
-			contextMenuStrip1.Size = new Size(181, 48);
+			contextMenuStrip1.Size = new Size(98, 26);
 			contextMenuStrip1.Opening += contextMenuStrip1_Opening;
 			// 
 			// btnVoid
 			// 
 			btnVoid.Name = "btnVoid";
-			btnVoid.Size = new Size(180, 22);
+			btnVoid.Size = new Size(97, 22);
 			btnVoid.Text = "Void";
 			btnVoid.Click += btnVoid_Click;
 			// 

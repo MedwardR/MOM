@@ -5,7 +5,7 @@ namespace MOM;
 
 internal static class Program
 {
-	public static Version Version { get => Version.Parse("2.0.0"); }
+	public static Version Version { get => Version.Parse("2.1.0"); }
 
 	private static frmHouseholds? _mainForm;
 

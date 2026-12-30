@@ -2,6 +2,7 @@
 using DataCommon.Models;
 using Microsoft.EntityFrameworkCore;
 using MOM.Services;
+using MOM.Utilities;
 
 namespace MOM.Forms;
 
@@ -9,39 +10,51 @@ public partial class frmContributions : Form
 {
 	private readonly AppContextFactory _factory;
 	private readonly AppContext _context;
-	private List<Contribution> _contributions = [];
+	private SortableBindingList<Contribution> _contributions;
+	private volatile bool _loading;
 
 	public frmContributions(AppContextFactory factory)
 	{
 		_factory = factory;
 		_context = factory.CreateDbContext();
+		_contributions = [];
+		_loading = false;
 
 		InitializeComponent();
 	}
 
 	private async void frmContributions_Load(object sender, EventArgs e)
 	{
-		int minYear;
-
-		if (await _context.Contributions.AnyAsync())
+		try
 		{
-			minYear = await _context.Contributions.MinAsync(c => c.CreatedAt.Year);
+			_loading = true;
+
+			int minYear;
+
+			if (await _context.Contributions.AnyAsync())
+			{
+				minYear = await _context.Contributions.MinAsync(c => c.CreatedAt.Year);
+			}
+			else minYear = DateTime.Now.Year;
+
+			var years = Enumerable.Range(minYear, DateTime.Now.Year - minYear + 1);
+
+			cmbYear.DataSource = years.ToArray();
+			cmbYear.SelectedItem = DateTime.Now.Year;
+
+			var accounts = await _context.ContributionAccounts
+				.Where(a => a.Active)
+				.ToListAsync();
+
+			cmbAccount.DataSource = accounts;
+			cmbAccount.ValueMember = nameof(ContributionAccount.Id);
+			cmbAccount.DisplayMember = nameof(ContributionAccount.Name);
+			cmbAccount.SelectedValue = DateTime.Now.Month;
 		}
-		else minYear = DateTime.Now.Year;
-
-		var years = Enumerable.Range(minYear, DateTime.Now.Year - minYear + 1);
-
-		cmbYear.DataSource = years.ToArray();
-		cmbYear.SelectedItem = DateTime.Now.Year;
-
-		var accounts = await _context.ContributionAccounts
-			.Where(a => a.Active)
-			.ToListAsync();
-
-		cmbAccount.DataSource = accounts;
-		cmbAccount.ValueMember = nameof(ContributionAccount.Id);
-		cmbAccount.DisplayMember = nameof(ContributionAccount.Name);
-		cmbAccount.SelectedValue = DateTime.Now.Month;
+		finally
+		{
+			_loading = false;
+		}
 
 		await LoadContributionsAsync().ConfigureAwait(false);
 	}
@@ -51,15 +64,37 @@ public partial class frmContributions : Form
 		await LoadContributionsAsync().ConfigureAwait(false);
 	}
 
+	private async void cmbYear_SelectedIndexChanged(object sender, EventArgs e)
+	{
+		await LoadContributionsAsync().ConfigureAwait(false);
+	}
+
+	private async void cmbAccount_SelectedIndexChanged(object sender, EventArgs e)
+	{
+		await LoadContributionsAsync().ConfigureAwait(false);
+	}
+
 	private async Task LoadContributionsAsync()
 	{
-		if (cmbYear.SelectedItem is int year && cmbAccount.SelectedItem is ContributionAccount account)
+		if (!_loading && cmbYear.SelectedItem is int year && cmbAccount.SelectedItem is ContributionAccount account)
 		{
-			_contributions = await _context.Contributions
-				.Where(c => c.CreatedAt.Year == year && c.AccountId == account.Id)
-				.ToListAsync();
+			try
+			{
+				_loading = true;
 
-			bsContributions.DataSource = _contributions;
+				var list = await _context.Contributions
+					.Include(c => c.Household)
+					.Where(c => c.CreatedAt.Year == year && c.AccountId == account.Id)
+					.ToListAsync();
+
+				_contributions = [with(list)];
+
+				bsContributions.DataSource = _contributions;
+			}
+			finally
+			{
+				_loading = false;
+			}
 		}
 	}
 
